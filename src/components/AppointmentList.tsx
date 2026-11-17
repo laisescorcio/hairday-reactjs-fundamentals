@@ -1,3 +1,10 @@
+import { Button } from "./button";
+
 export const AppointmentList = () => {
-  return <div>AppointmentList</div>;
+  return (
+    <div>
+      AppointmentList
+      <Button label={"Agendar"} />
+    </div>
+  );
 };
