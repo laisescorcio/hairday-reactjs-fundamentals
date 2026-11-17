@@ -1,6 +1,4 @@
 import { cva } from "class-variance-authority";
-import UserIcon from "../assets/icons/user.svg?react";
-
 interface TextInputProps extends React.ComponentProps<"input"> {
   containerClassName?: string;
 }
@@ -27,7 +25,6 @@ export const TextInput = ({
 }: TextInputProps) => {
   return (
     <div className={containerClassName}>
-      <UserIcon />
       <input className={TextInputVariants({ className })} {...props} />;
     </div>
   );

@@ -1,3 +1,27 @@
+import { useClients } from "../hooks/useClients";
+
 export const AppointmentForm = () => {
-  return <div>AppointmentForm</div>;
+  const { data, isPending, isError, error } = useClients();
+
+  if (isPending) {
+    return <p>Carregando...</p>;
+  }
+
+  if (isError) {
+    return <p>Erro {error.message}</p>;
+  }
+
+  return (
+    <>
+      <h2>Clientes</h2>
+
+      {data.users.map((client) => {
+        return (
+          <p key={client.id}>
+            {client.firstName} {client.lastName}
+          </p>
+        );
+      })}
+    </>
+  );
 };
