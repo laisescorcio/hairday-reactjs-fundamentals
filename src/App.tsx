@@ -4,10 +4,10 @@ import { AppointmentList } from "./components/AppointmentList";
 
 function App() {
   return (
-    <>
+    <div className="">
       <AppointmentForm />
       <AppointmentList />
-    </>
+    </div>
   );
 }
 
