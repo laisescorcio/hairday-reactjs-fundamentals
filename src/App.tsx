@@ -1,12 +1,14 @@
 import "./App.css";
-import { AppointmentForm } from "./components/AppointmentForm";
-import { AppointmentList } from "./components/AppointmentList";
+// import { AppointmentForm } from "./components/AppointmentForm";
+// import { AppointmentList } from "./components/AppointmentList";
+import { DesignSystem } from "./pages/DesignSystem";
 
 function App() {
   return (
     <div className="">
-      <AppointmentForm />
-      <AppointmentList />
+      <DesignSystem />
+      {/* <AppointmentForm /> */}
+      {/* <AppointmentList /> */}
     </div>
   );
 }
