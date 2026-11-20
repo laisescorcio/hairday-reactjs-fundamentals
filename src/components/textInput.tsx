@@ -1,5 +1,5 @@
 import { cva } from "class-variance-authority";
-import { Icon } from "./icon";
+import { Icon } from "./Icon";
 interface TextInputProps extends React.ComponentProps<"input"> {
   containerClassName?: string;
   iconClassName?: string;

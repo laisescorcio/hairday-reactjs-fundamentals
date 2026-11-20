@@ -1,5 +1,5 @@
 import { cva } from "class-variance-authority";
-import { Icon } from "./icon";
+import { Icon } from "./Icon";
 
 export const IconButtonVariant = cva(
   `cursor-pointer text-yellow hover:text-yellow-dark`,

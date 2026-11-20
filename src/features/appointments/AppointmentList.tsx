@@ -1,5 +1,5 @@
-import { Button } from "./button";
-import { useClients } from "../hooks/useClients";
+import { Button } from "../../components/Button";
+import { useClients } from "../../hooks/useClients";
 
 export const AppointmentList = () => {
   const { data, refetch, isFetching } = useClients();

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useCreateClient } from "../hooks/useCreateClient";
+import { useCreateClient } from "../../hooks/useCreateClient";
 
 export function CreateClientForm() {
   const [firstName, setFirstName] = useState("");

@@ -1,5 +1,5 @@
-import { Button } from "../components/button";
-import { TextInput } from "../components/textInput";
+import { Button } from "../components/Button";
+import { TextInput } from "../components/TextInput";
 import UserIcon from "../assets/icons/user.svg?react";
 import { IconButton } from "../components/IconButton";
 import TrashIcon from "../assets/icons/trash.svg?react";
@@ -10,7 +10,7 @@ import ArrowRightIcon from "../assets/icons/arrow-right.svg?react";
 import CalendarIcon from "../assets/icons/calendar.svg?react";
 import MorningIcon from "../assets/icons/morning.svg?react";
 import NightIcon from "../assets/icons/night.svg?react";
-import { Icon } from "../components/icon";
+import { Icon } from "../components/Icon";
 
 export const DesignSystem = () => {
   return (

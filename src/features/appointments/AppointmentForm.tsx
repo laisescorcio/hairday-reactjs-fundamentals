@@ -1,5 +1,5 @@
-import { useClients } from "../hooks/useClients";
-import { CreateClientForm } from "./CreateClientForm";
+import { useClients } from "../../hooks/useClients";
+import { CreateClientForm } from "../clients/CreateClientForm";
 
 export const AppointmentForm = () => {
   const { data, isPending, isError, error } = useClients();
