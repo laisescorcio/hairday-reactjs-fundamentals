@@ -1,6 +1,16 @@
 import { Button } from "../components/button";
 import { TextInput } from "../components/textInput";
 import UserIcon from "../assets/icons/user.svg?react";
+import { IconButton } from "../components/IconButton";
+import TrashIcon from "../assets/icons/trash.svg?react";
+import AfternoonIcon from "../assets/icons/afternoon.svg?react";
+import ArrowDownIcon from "../assets/icons/arrow-down.svg?react";
+import ArrowLeftIcon from "../assets/icons/arrow-left.svg?react";
+import ArrowRightIcon from "../assets/icons/arrow-right.svg?react";
+import CalendarIcon from "../assets/icons/calendar.svg?react";
+import MorningIcon from "../assets/icons/morning.svg?react";
+import NightIcon from "../assets/icons/night.svg?react";
+import { Icon } from "../components/icon";
 
 export const DesignSystem = () => {
   return (
@@ -37,6 +47,26 @@ export const DesignSystem = () => {
           <Button label="10:00" variant="secondary" selected />
           <Button label="10:00" variant="secondary" disabled />
         </div>
+      </div>
+
+      <div className="py-4 flex flex-col gap-4">
+        <h2 className="text-gray-100 text-xl py-4">Icon</h2>
+        <div className="flex flex-row gap-4">
+          <Icon svg={TrashIcon} className="w-8 h-8 py-1 text-white" />
+          <Icon svg={AfternoonIcon} className="w-8 h-8 py-1 text-white" />
+          <Icon svg={ArrowDownIcon} className="w-8 h-8 py-1 text-white" />
+          <Icon svg={ArrowLeftIcon} className="w-8 h-8 py-1 text-white" />
+          <Icon svg={ArrowRightIcon} className="w-8 h-8 py-1 text-white" />
+          <Icon svg={CalendarIcon} className="w-8 h-8 py-1 text-white" />
+          <Icon svg={MorningIcon} className="w-8 h-8 py-1 text-white" />
+          <Icon svg={NightIcon} className="w-8 h-8 py-1 text-white" />
+          <Icon svg={UserIcon} className="w-8 h-8 py-1 text-white" />
+        </div>
+      </div>
+
+      <div className="py-4 flex flex-col gap-4">
+        <h2 className="text-gray-100 text-xl py-4">Icon Button</h2>
+        <IconButton icon={TrashIcon} />
       </div>
     </div>
   );
