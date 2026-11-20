@@ -23,3 +23,21 @@ export async function fetchClients(): Promise<ClientsResponse> {
 
   return data;
 }
+
+export type CreateClient = Omit<Client, "id">;
+
+export async function createClient(client: CreateClient): Promise<Client> {
+  const response = await fetch("https://dummyjson.com/users/add", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(client),
+  });
+
+  if (!response.ok) {
+    throw new Error("Erro ao cadastrar cliente");
+  }
+
+  return response.json();
+}

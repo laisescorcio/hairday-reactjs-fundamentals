@@ -1,4 +1,5 @@
 import { useClients } from "../hooks/useClients";
+import { CreateClientForm } from "./CreateClientForm";
 
 export const AppointmentForm = () => {
   const { data, isPending, isError, error } = useClients();
@@ -22,6 +23,8 @@ export const AppointmentForm = () => {
           </p>
         );
       })}
+
+      <CreateClientForm />
     </>
   );
 };

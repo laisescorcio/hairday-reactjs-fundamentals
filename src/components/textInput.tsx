@@ -24,8 +24,11 @@ export const TextInput = ({
   ...props
 }: TextInputProps) => {
   return (
-    <div className={containerClassName}>
-      <input className={TextInputVariants({ className })} {...props} />;
+    <div
+      className={InputContainerVariants({ className: containerClassName })}
+      {...props}
+    >
+      <input className={TextInputVariants({ className })} {...props} />
     </div>
   );
 };
