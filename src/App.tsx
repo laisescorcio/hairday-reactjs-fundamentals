@@ -1,15 +1,14 @@
 import "./App.css";
-// import { AppointmentForm } from "./features/appointments/AppointmentForm";
-// import { AppointmentList } from "./features/appointments/AppointmentList";
 import { DesignSystem } from "./pages/DesignSystem";
+import { Home } from "./pages/Home";
+import { Routes, Route } from "react-router";
 
 function App() {
   return (
-    <div className="">
-      <DesignSystem />
-      {/* <AppointmentForm /> */}
-      {/* <AppointmentList /> */}
-    </div>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/design-system" element={<DesignSystem />} />
+    </Routes>
   );
 }
 

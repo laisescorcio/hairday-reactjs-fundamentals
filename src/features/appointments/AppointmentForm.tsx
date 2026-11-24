@@ -13,7 +13,7 @@ export const AppointmentForm = () => {
   }
 
   return (
-    <>
+    <div className="flex flex-col">
       <h2>Clientes</h2>
 
       {data.users.map((client) => {
@@ -25,6 +25,6 @@ export const AppointmentForm = () => {
       })}
 
       <CreateClientForm />
-    </>
+    </div>
   );
 };

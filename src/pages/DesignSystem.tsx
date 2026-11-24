@@ -11,11 +11,18 @@ import CalendarIcon from "../assets/icons/calendar.svg?react";
 import MorningIcon from "../assets/icons/morning.svg?react";
 import NightIcon from "../assets/icons/night.svg?react";
 import { Icon } from "../components/Icon";
+import { Link } from "react-router";
 
 export const DesignSystem = () => {
   return (
     <div className="flex flex-col gap-4 p-4 w-full max-w-[800px] mx-auto">
       <h1 className="text-gray-100 text-2xl">HairDay - Design System</h1>
+      <Link
+        to="/"
+        className="border border-gray-500 rounded-lg px-3 py-2 w-fit text-gray-400 hover:bg-gray-800"
+      >
+        Voltar à Home
+      </Link>
 
       <div className="py-4 flex flex-col gap-4">
         <h2 className="text-gray-100 text-xl py-4">Input Component</h2>
