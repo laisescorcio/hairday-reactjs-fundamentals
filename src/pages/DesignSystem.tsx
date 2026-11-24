@@ -12,6 +12,7 @@ import MorningIcon from "../assets/icons/morning.svg?react";
 import NightIcon from "../assets/icons/night.svg?react";
 import { Icon } from "../components/Icon";
 import { Link } from "react-router";
+import { Text } from "../components/Text";
 
 export const DesignSystem = () => {
   return (
@@ -23,6 +24,25 @@ export const DesignSystem = () => {
       >
         Voltar à Home
       </Link>
+
+      <div className="py-4 flex flex-col gap-4">
+        <h2 className="text-gray-100 text-xl py-4">Tipografia</h2>
+        <Text as="h1" variant="title-lg" className="text-gray-200">
+          Title Lg
+        </Text>
+        <Text as="h2" variant="title-md" className="text-gray-200">
+          Title Md
+        </Text>
+        <Text as="h3" variant="title-sm" className="text-gray-200">
+          Title Sm
+        </Text>
+        <Text as="p" variant="text-md" className="text-gray-200">
+          Text Md
+        </Text>
+        <Text as="p" variant="text-sm" className="text-gray-200">
+          Text Sm
+        </Text>
+      </div>
 
       <div className="py-4 flex flex-col gap-4">
         <h2 className="text-gray-100 text-xl py-4">Input Component</h2>
