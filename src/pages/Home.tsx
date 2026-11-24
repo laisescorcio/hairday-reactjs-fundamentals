@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { AppointmentForm } from "../features/appointments/AppointmentForm";
-import { AppointmentList } from "../features/appointments/AppointmentList";
+import { AppointmentList } from "../features/appointments/AppontmentList";
 
 export const Home = () => {
   return (
