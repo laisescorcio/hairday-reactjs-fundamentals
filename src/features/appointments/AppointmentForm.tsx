@@ -27,7 +27,8 @@ export const AppointmentForm = () => {
           Agende um atendimento
         </Text>
         <Text as="p" variant="text-sm" className="text-gray-300 leading-9">
-          Agende um atendimento
+          Selecione data, horário e informe o nome do cliente para criar o
+          agendamento
         </Text>
       </div>
 
