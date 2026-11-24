@@ -4,11 +4,11 @@ import { cva, type VariantProps } from "class-variance-authority";
 export const textVariants = cva(``, {
   variants: {
     variant: {
-      "title-lg": "text-[32px] leading-6 font-bold",
-      "title-md": "text-base leading-6 font-bold",
-      "title-sm": "text-sm leading-5 font-bold",
-      "text-md": "text-base leading-6 font-normal",
-      "text-sm": "text-sm leading-5 font-normal",
+      "title-lg": "text-[32px] font-bold",
+      "title-md": "text-base font-bold",
+      "title-sm": "text-sm font-bold",
+      "text-md": "text-base font-normal",
+      "text-sm": "text-sm font-normal",
     },
   },
   defaultVariants: {

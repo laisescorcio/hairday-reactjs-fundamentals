@@ -1,5 +1,6 @@
 import { cva } from "class-variance-authority";
 import { Icon } from "./Icon";
+import { useRef } from "react";
 interface TextInputProps extends React.ComponentProps<"input"> {
   containerClassName?: string;
   iconClassName?: string;
@@ -38,15 +39,30 @@ export const TextInput = ({
   icon,
   ...props
 }: TextInputProps) => {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const handleClick = () => {
+    if (inputRef.current?.type === "date") {
+      inputRef.current.showPicker();
+    }
+  };
+
   return (
-    <div className={InputContainerVariants({ className: containerClassName })}>
+    <div
+      className={InputContainerVariants({ className: containerClassName })}
+      onClick={handleClick}
+    >
       {icon && (
         <Icon
           svg={icon}
           className={InputIconVariants({ className: iconClassName })}
         />
       )}
-      <input className={TextInputVariants({ className })} {...props} />
+      <input
+        className={TextInputVariants({ className })}
+        {...props}
+        ref={inputRef}
+      />
     </div>
   );
 };
