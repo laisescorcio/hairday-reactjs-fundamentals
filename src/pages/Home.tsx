@@ -4,7 +4,7 @@ import { AppointmentList } from "../features/appointments/AppointmentList";
 
 export const Home = () => {
   return (
-    <div className="flex flex-col gap-4 p-4 w-full max-w-[800px] mx-auto">
+    <div className="flex flex-col gap-4 p-3 w-full max-w-[1440px] mx-auto">
       <h1 className="text-gray-100 text-2xl">HairDay - Agenda</h1>
 
       <Link
@@ -14,7 +14,7 @@ export const Home = () => {
         Voltar ao Design System
       </Link>
 
-      <div className="flex flex-row">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-4 lg:gap-[112px]">
         <AppointmentForm />
         <AppointmentList />
       </div>
