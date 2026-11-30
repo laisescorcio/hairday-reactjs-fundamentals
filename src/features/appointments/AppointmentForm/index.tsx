@@ -31,14 +31,21 @@ export const AppointmentForm = () => {
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const savedAppointments = localStorage.getItem("appointments");
+    const appointments = savedAppointments ? JSON.parse(savedAppointments) : [];
 
     if (!canSchedule) return;
 
-    console.log({
+    const appointment = {
+      id: crypto.randomUUID(),
       date: selectedDate,
       time: selectedTime,
       clientName: clientName.trim(),
-    });
+    };
+
+    appointments.push(appointment);
+
+    localStorage.setItem("appointments", JSON.stringify(appointments));
   };
 
   return (
