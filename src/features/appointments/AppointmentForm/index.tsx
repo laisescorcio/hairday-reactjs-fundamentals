@@ -19,6 +19,8 @@ export const AppointmentForm = () => {
 
   const canSchedule = selectedDate && selectedTime && clientName.trim();
 
+  const hasSelectedDate = selectedDate !== "";
+
   if (isPending) {
     return <p>Carregando...</p>;
   }
@@ -41,6 +43,7 @@ export const AppointmentForm = () => {
 
       <FormTimeSlotPicker
         selectedTime={selectedTime}
+        hasSelectedDate={hasSelectedDate}
         onSelectTime={setSelectedTime}
       />
 

@@ -5,11 +5,13 @@ import { FormTimeSlotGroup } from "./FormTimeSlotGroup";
 export interface FormTimeSlotPickerProp {
   selectedTime: string | null;
   onSelectTime: (time: string) => void;
+  hasSelectedDate: boolean;
 }
 
 export const FormTimeSlotPicker = ({
   selectedTime,
   onSelectTime,
+  hasSelectedDate,
 }: FormTimeSlotPickerProp) => {
   return (
     <div className="flex flex-col">
@@ -27,18 +29,21 @@ export const FormTimeSlotPicker = ({
             times={availableTimes.morning}
             selectedTime={selectedTime}
             onSelectTime={onSelectTime}
+            hasSelectedDate={hasSelectedDate}
           />
           <FormTimeSlotGroup
             title="Tarde"
             times={availableTimes.afternoon}
             selectedTime={selectedTime}
             onSelectTime={onSelectTime}
+            hasSelectedDate={hasSelectedDate}
           />
           <FormTimeSlotGroup
             title="Noite"
             times={availableTimes.night}
             selectedTime={selectedTime}
             onSelectTime={onSelectTime}
+            hasSelectedDate={hasSelectedDate}
           />
         </div>
       </div>
