@@ -28,7 +28,13 @@ export const AppointmentForm = () => {
     <div className="flex flex-col w-full lg:max-w-[498px] min-w-0 bg-gray-700 p-10 lg:p-20 rounded-xl">
       <FormHeader />
 
-      <FormDate selectedDate={selectedDate} onSelectDate={setSelectedDate} />
+      <FormDate
+        selectedDate={selectedDate}
+        onSelectDate={(date) => {
+          setSelectedDate(date);
+          setSelectedTime(null);
+        }}
+      />
 
       <FormTimeSlotPicker
         selectedTime={selectedTime}
