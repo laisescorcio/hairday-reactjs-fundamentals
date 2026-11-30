@@ -1,8 +1,16 @@
 import { Link } from "react-router";
 import { AppointmentForm } from "../features/appointments/AppointmentForm";
 import { AppointmentList } from "../features/appointments/AppontmentList";
+import { useState } from "react";
+
+function loadAppointments() {
+  const savedAppointments = localStorage.getItem("appointments");
+  return savedAppointments ? JSON.parse(savedAppointments) : [];
+}
 
 export const Home = () => {
+  const [appointments, setAppointments] = useState(loadAppointments);
+
   return (
     <div className="flex flex-col gap-4 p-3 w-full max-w-[1440px] mx-auto">
       <h1 className="text-gray-100 text-2xl">HairDay - Agenda</h1>
@@ -16,7 +24,7 @@ export const Home = () => {
 
       <div className="flex flex-col lg:flex-row gap-4 lg:gap-[112px]">
         <AppointmentForm />
-        <AppointmentList />
+        <AppointmentList appointments={appointments} />
       </div>
     </div>
   );

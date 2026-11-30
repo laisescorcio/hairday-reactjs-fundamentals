@@ -2,15 +2,20 @@ import { HeaderScheduleCard } from "./HeaderScheduledCard";
 import { Text } from "../../../../components/Text";
 import type { availableTimes } from "../../constants";
 import { ScheduledItem } from "./ScheduledItem";
+import type { AppointmentListProps } from "..";
 
-interface ScheduledCardProps {
+interface ScheduledCardProps extends AppointmentListProps {
   period: typeof availableTimes.morning;
 }
 
-export const ScheduledCard = ({ period }: ScheduledCardProps) => {
+export const ScheduledCard = ({ period, appointments }: ScheduledCardProps) => {
   const { name, icon, times } = period;
   const firstTime = times[0]?.replace(":00", "h");
   const lastTime = times.at(-1)?.replace(":00", "h");
+
+  const periodAppointments = appointments.filter((appointment) =>
+    times.includes(appointment.time),
+  );
 
   return (
     <div className="rounded-lg border border-gray-600 ">
@@ -20,7 +25,14 @@ export const ScheduledCard = ({ period }: ScheduledCardProps) => {
           {firstTime}–{lastTime}
         </Text>
       </div>
-      <ScheduledItem />
+      {periodAppointments.map((periodAppointment) => {
+        return (
+          <ScheduledItem
+            key={periodAppointment.id}
+            periodAppointment={periodAppointment}
+          />
+        );
+      })}
     </div>
   );
 };
