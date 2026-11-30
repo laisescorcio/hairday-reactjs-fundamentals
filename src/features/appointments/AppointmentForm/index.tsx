@@ -14,6 +14,7 @@ export const AppointmentForm = () => {
     error,
   } = useClients();
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string>("");
 
   if (isPending) {
     return <p>Carregando...</p>;
@@ -27,7 +28,7 @@ export const AppointmentForm = () => {
     <div className="flex flex-col w-full lg:max-w-[498px] min-w-0 bg-gray-700 p-10 lg:p-20 rounded-xl">
       <FormHeader />
 
-      <FormDate />
+      <FormDate selectedDate={selectedDate} onSelectDate={setSelectedDate} />
 
       <FormTimeSlotPicker
         selectedTime={selectedTime}
