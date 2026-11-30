@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type SubmitEvent } from "react";
 import { Button } from "../../../components/Button.tsx";
 import { useClients } from "../../../hooks/useClients.ts";
 import { FormClient } from "./FormClient.tsx";
@@ -29,8 +29,23 @@ export const AppointmentForm = () => {
     return <p>Erro {error.message}</p>;
   }
 
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (!canSchedule) return;
+
+    console.log({
+      date: selectedDate,
+      time: selectedTime,
+      clientName: clientName.trim(),
+    });
+  };
+
   return (
-    <div className="flex flex-col w-full lg:max-w-[498px] min-w-0 bg-gray-700 p-10 lg:p-20 rounded-xl">
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col w-full lg:max-w-[498px] min-w-0 bg-gray-700 p-10 lg:p-20 rounded-xl"
+    >
       <FormHeader />
 
       <FormDate
@@ -49,7 +64,12 @@ export const AppointmentForm = () => {
 
       <FormClient clientName={clientName} onClientNameChanged={setClientName} />
 
-      <Button label="Agendar" className="mt-6" disabled={!canSchedule} />
-    </div>
+      <Button
+        type="submit"
+        label="Agendar"
+        className="mt-6"
+        disabled={!canSchedule}
+      />
+    </form>
   );
 };
