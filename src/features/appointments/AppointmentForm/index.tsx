@@ -17,6 +17,8 @@ export const AppointmentForm = () => {
   const [selectedDate, setSelectedDate] = useState("");
   const [clientName, setClientName] = useState("");
 
+  const canSchedule = selectedDate && selectedTime && clientName.trim();
+
   if (isPending) {
     return <p>Carregando...</p>;
   }
@@ -44,7 +46,7 @@ export const AppointmentForm = () => {
 
       <FormClient clientName={clientName} onClientNameChanged={setClientName} />
 
-      <Button label="Agendar" className="mt-6" />
+      <Button label="Agendar" className="mt-6" disabled={!canSchedule} />
     </div>
   );
 };
