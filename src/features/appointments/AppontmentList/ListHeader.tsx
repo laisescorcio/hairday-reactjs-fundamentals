@@ -1,0 +1,16 @@
+import { Text } from "../../../components/Text.tsx";
+import { ListDate } from "./ListDate.tsx";
+
+export const ListHeader = () => (
+  <div className="flex flex-row items-center justify-between">
+    <div className="flex flex-col">
+      <Text as="h1" variant="title-lg" className="text-gray-100 leading-8">
+        Sua agenda
+      </Text>
+      <Text as="p" variant="text-sm" className="text-gray-300 leading-5">
+        Consulte os seus cortes de cabelo agendados por dia
+      </Text>
+    </div>
+    <ListDate />
+  </div>
+);
