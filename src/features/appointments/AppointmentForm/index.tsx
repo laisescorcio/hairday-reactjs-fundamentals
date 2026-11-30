@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "../../../components/Button.tsx";
 import { useClients } from "../../../hooks/useClients.ts";
 import { FormClient } from "./FormClient.tsx";
@@ -12,6 +13,7 @@ export const AppointmentForm = () => {
     isError,
     error,
   } = useClients();
+  const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
   if (isPending) {
     return <p>Carregando...</p>;
@@ -27,7 +29,10 @@ export const AppointmentForm = () => {
 
       <FormDate />
 
-      <FormTimeSlotPicker />
+      <FormTimeSlotPicker
+        selectedTime={selectedTime}
+        onSelectTime={setSelectedTime}
+      />
 
       <FormClient />
 
