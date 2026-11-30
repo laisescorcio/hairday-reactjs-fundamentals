@@ -26,21 +26,21 @@ export const FormTimeSlotPicker = ({
         <div className="flex flex-col gap-3">
           <FormTimeSlotGroup
             title="Manhã"
-            times={availableTimes.morning}
+            times={availableTimes.morning.times}
             selectedTime={selectedTime}
             onSelectTime={onSelectTime}
             hasSelectedDate={hasSelectedDate}
           />
           <FormTimeSlotGroup
             title="Tarde"
-            times={availableTimes.afternoon}
+            times={availableTimes.afternoon.times}
             selectedTime={selectedTime}
             onSelectTime={onSelectTime}
             hasSelectedDate={hasSelectedDate}
           />
           <FormTimeSlotGroup
             title="Noite"
-            times={availableTimes.night}
+            times={availableTimes.night.times}
             selectedTime={selectedTime}
             onSelectTime={onSelectTime}
             hasSelectedDate={hasSelectedDate}

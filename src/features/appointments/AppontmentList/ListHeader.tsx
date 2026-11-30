@@ -2,7 +2,7 @@ import { Text } from "../../../components/Text.tsx";
 import { ListDate } from "./ListDate.tsx";
 
 export const ListHeader = () => (
-  <div className="flex flex-row items-center justify-between">
+  <div className="flex flex-row items-center justify-between pb-8">
     <div className="flex flex-col">
       <Text as="h1" variant="title-lg" className="text-gray-100 leading-8">
         Sua agenda
