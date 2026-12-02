@@ -29,15 +29,21 @@ export const ScheduledCard = ({
           {firstTime}–{lastTime}
         </Text>
       </div>
-      {periodAppointments.map((periodAppointment) => {
-        return (
-          <ScheduledItem
-            key={periodAppointment.id}
-            periodAppointment={periodAppointment}
-            handleDelete={handleDelete}
-          />
-        );
-      })}
+      {periodAppointments.length === 0 ? (
+        <Text className="p-5 text-sm text-gray-400">
+          Nenhum agendamento para este período
+        </Text>
+      ) : (
+        periodAppointments.map((periodAppointment) => {
+          return (
+            <ScheduledItem
+              key={periodAppointment.id}
+              periodAppointment={periodAppointment}
+              handleDelete={handleDelete}
+            />
+          );
+        })
+      )}
     </div>
   );
 };

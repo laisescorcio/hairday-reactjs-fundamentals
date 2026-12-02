@@ -38,8 +38,6 @@ export const Home = () => {
 
   return (
     <div className="flex flex-col gap-4 p-3 w-full max-w-[1440px] mx-auto">
-      <h1 className="text-gray-100 text-2xl">HairDay - Agenda</h1>
-
       <Link
         to="/design-system"
         className="border border-gray-500 rounded-lg px-3 py-2 w-fit text-gray-400 hover:bg-gray-800"
