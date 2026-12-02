@@ -13,8 +13,6 @@ export const ScheduledCard = ({ period, appointments }: ScheduledCardProps) => {
   const firstTime = times[0]?.replace(":00", "h");
   const lastTime = times.at(-1)?.replace(":00", "h");
 
-  console.log("appointments ScheduledCard", appointments);
-
   const periodAppointments = appointments.filter((appointment) =>
     times.includes(appointment.time),
   );
