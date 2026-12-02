@@ -1,13 +1,20 @@
 import { Text } from "../../../../components/Text";
 import type { Appointment } from "../../types";
 import TrashIcon from "../../../../assets/icons/trash.svg?react";
-import { Icon } from "../../../../components/Icon";
+import type { AppointmentListProps } from "../../AppontmentList";
+import { IconButton } from "../../../../components/IconButton";
 
-interface ScheduledItemProps {
+interface ScheduledItemProps extends Pick<
+  AppointmentListProps,
+  "handleDelete"
+> {
   periodAppointment: Appointment;
 }
 
-export const ScheduledItem = ({ periodAppointment }: ScheduledItemProps) => {
+export const ScheduledItem = ({
+  periodAppointment,
+  handleDelete,
+}: ScheduledItemProps) => {
   return (
     <div className="flex flex-row items-center justify-between py-6 px-5">
       <div className="flex flex-row gap-5">
@@ -16,7 +23,13 @@ export const ScheduledItem = ({ periodAppointment }: ScheduledItemProps) => {
           {periodAppointment.clientName}
         </Text>
       </div>
-      <Icon svg={TrashIcon} className="w-4 h-4 text-yellow" />
+      <IconButton
+        icon={TrashIcon}
+        type="button"
+        iconClassName="w-4 h-4 text-yellow"
+        className="w-4 h-4"
+        onClick={() => handleDelete(periodAppointment.id)}
+      />
     </div>
   );
 };

@@ -30,6 +30,12 @@ export const Home = () => {
     });
   };
 
+  const handleDelete = (id: string) => {
+    setAppointments((prev) => {
+      return prev.filter((prevItem) => prevItem.id !== id);
+    });
+  };
+
   return (
     <div className="flex flex-col gap-4 p-3 w-full max-w-[1440px] mx-auto">
       <h1 className="text-gray-100 text-2xl">HairDay - Agenda</h1>
@@ -46,7 +52,10 @@ export const Home = () => {
           appointments={appointments}
           handleSchedule={handleSchedule}
         />
-        <AppointmentList appointments={appointments} />
+        <AppointmentList
+          appointments={appointments}
+          handleDelete={handleDelete}
+        />
       </div>
     </div>
   );

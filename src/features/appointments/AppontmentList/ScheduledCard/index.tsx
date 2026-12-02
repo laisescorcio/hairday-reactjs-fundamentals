@@ -8,7 +8,11 @@ interface ScheduledCardProps extends AppointmentListProps {
   period: typeof availableTimes.morning;
 }
 
-export const ScheduledCard = ({ period, appointments }: ScheduledCardProps) => {
+export const ScheduledCard = ({
+  period,
+  appointments,
+  handleDelete,
+}: ScheduledCardProps) => {
   const { name, icon, times } = period;
   const firstTime = times[0]?.replace(":00", "h");
   const lastTime = times.at(-1)?.replace(":00", "h");
@@ -30,6 +34,7 @@ export const ScheduledCard = ({ period, appointments }: ScheduledCardProps) => {
           <ScheduledItem
             key={periodAppointment.id}
             periodAppointment={periodAppointment}
+            handleDelete={handleDelete}
           />
         );
       })}

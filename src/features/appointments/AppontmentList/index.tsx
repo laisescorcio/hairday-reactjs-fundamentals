@@ -6,9 +6,13 @@ import { useState } from "react";
 
 export interface AppointmentListProps {
   appointments: Appointment[];
+  handleDelete: (id: string) => void;
 }
 
-export const AppointmentList = ({ appointments }: AppointmentListProps) => {
+export const AppointmentList = ({
+  appointments,
+  handleDelete,
+}: AppointmentListProps) => {
   const today = new Date();
   const currentMonth = String(today.getMonth() + 1).padStart(2, "0");
   const currentDay = String(today.getDate()).padStart(2, "0");
@@ -28,14 +32,17 @@ export const AppointmentList = ({ appointments }: AppointmentListProps) => {
       <ScheduledCard
         period={availableTimes.morning}
         appointments={filteredAppointments}
+        handleDelete={handleDelete}
       />
       <ScheduledCard
         period={availableTimes.afternoon}
         appointments={filteredAppointments}
+        handleDelete={handleDelete}
       />
       <ScheduledCard
         period={availableTimes.night}
         appointments={filteredAppointments}
+        handleDelete={handleDelete}
       />
     </div>
   );

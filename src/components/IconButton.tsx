@@ -5,7 +5,7 @@ export const IconButtonVariant = cva(
   `cursor-pointer text-yellow hover:text-yellow-dark`,
 );
 
-export const IconButtonIconVariant = cva(`w-8 h-8 py-1`);
+export const IconButtonIconVariant = cva(`w-4 h-4`);
 
 interface IconButtonProp extends React.ComponentProps<"button"> {
   icon: React.ComponentProps<typeof Icon>["svg"];
