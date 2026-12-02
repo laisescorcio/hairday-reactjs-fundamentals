@@ -2,26 +2,33 @@ import { ListHeader } from "./ListHeader";
 import { ScheduledCard } from "./ScheduledCard";
 import { availableTimes } from "../constants";
 import type { Appointment } from "../types";
+import { useState } from "react";
 
 export interface AppointmentListProps {
   appointments: Appointment[];
 }
 
 export const AppointmentList = ({ appointments }: AppointmentListProps) => {
+  const [selectedDate, setSelectedDate] = useState("");
+
+  const filteredAppointments = appointments.filter(
+    (appointment) => appointment.date === selectedDate,
+  );
+
   return (
     <div className="flex flex-col gap-3 p-10 lg:p-20 w-full">
-      <ListHeader />
+      <ListHeader setSelectedDate={setSelectedDate} />
       <ScheduledCard
         period={availableTimes.morning}
-        appointments={appointments}
+        appointments={filteredAppointments}
       />
       <ScheduledCard
         period={availableTimes.afternoon}
-        appointments={appointments}
+        appointments={filteredAppointments}
       />
       <ScheduledCard
         period={availableTimes.night}
-        appointments={appointments}
+        appointments={filteredAppointments}
       />
     </div>
   );
