@@ -66,7 +66,7 @@ export const AppointmentForm = ({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col w-full lg:max-w-[498px] min-w-0 bg-gray-700 p-10 lg:p-20 rounded-xl"
+      className="flex flex-col w-full m-3 lg:max-w-[498px] min-w-0 bg-gray-700 p-10 lg:p-20 rounded-xl"
     >
       <FormHeader />
 

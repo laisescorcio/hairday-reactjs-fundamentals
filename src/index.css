@@ -15,12 +15,11 @@
   --color-gray-700: #232225;
   --color-gray-800: #19181B;
   --color-gray-900: #050505;
-  --color-page: #1E1E1E;
 
   --font-sans: "Catamaran", sans-serif;
 }
 
 body {
   font-family: var(--font-sans);
-  background: var(--color-page);
+  background: var(--color-gray-800);
 }

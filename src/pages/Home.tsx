@@ -3,6 +3,7 @@ import { AppointmentForm } from "../features/appointments/AppointmentForm";
 import { AppointmentList } from "../features/appointments/AppontmentList";
 import { useEffect, useState } from "react";
 import type { Appointment } from "../features/appointments/types";
+import { Logo } from "../components/Logo";
 
 function loadAppointments() {
   const savedAppointments = localStorage.getItem("appointments");
@@ -37,13 +38,18 @@ export const Home = () => {
   };
 
   return (
-    <div className="flex flex-col gap-4 p-3 w-full max-w-[1440px] mx-auto">
-      <Link
-        to="/design-system"
-        className="border border-gray-500 rounded-lg px-3 py-2 w-fit text-gray-400 hover:bg-gray-800"
-      >
-        Voltar ao Design System
-      </Link>
+    <div className="flex flex-col gap-4 w-full max-w-[1440px] mx-auto relative">
+      <div className="flex flex-row justify-between gap-4 p-3 w-full max-w-[1440px] mx-auto absolute">
+        <div className="bg-gray-600 w-[139px] h-[56px] flex justify-center items-center rounded-br-2xl">
+          <Logo />
+        </div>
+        <Link
+          to="/design-system"
+          className="border border-gray-500 rounded-lg px-3 py-2 w-fit text-gray-400 hover:bg-gray-800"
+        >
+          Voltar ao Design System
+        </Link>
+      </div>
 
       <div className="flex flex-col lg:flex-row gap-4 lg:gap-[112px]">
         <AppointmentForm
