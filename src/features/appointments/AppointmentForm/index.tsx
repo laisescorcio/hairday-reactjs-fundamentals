@@ -29,7 +29,11 @@ export const AppointmentForm = ({
     .filter((appointment) => appointment.date === selectedDate)
     .map((appointment) => appointment.time);
 
-  const canSchedule = selectedDate && selectedTime && clientName.trim();
+  const canSchedule =
+    selectedDate &&
+    selectedTime &&
+    clientName.trim() &&
+    !bookedTimes.includes(selectedTime);
 
   const hasSelectedDate = selectedDate !== "";
 

@@ -18,7 +18,16 @@ export const Home = () => {
   }, [appointments]);
 
   const handleSchedule = (appointment: Appointment) => {
-    setAppointments((prev) => [...prev, appointment]);
+    setAppointments((prev) => {
+      const alreadyBooked = prev.some((item) => {
+        return item.date === appointment.date && item.time === appointment.time;
+      });
+      if (alreadyBooked) {
+        return prev;
+      }
+
+      return [...prev, appointment];
+    });
   };
 
   return (
