@@ -13,6 +13,7 @@ export const FormTimeSlotGroup = ({
   selectedTime,
   onSelectTime,
   hasSelectedDate,
+  bookedTimes,
 }: TimeSlotGroupProps) => {
   return (
     <div className="flex flex-col">
@@ -28,7 +29,7 @@ export const FormTimeSlotGroup = ({
               variant="secondary"
               selected={selectedTime === time}
               onClick={() => onSelectTime(time)}
-              disabled={!hasSelectedDate}
+              disabled={!hasSelectedDate || bookedTimes.includes(time)}
             />
           );
         })}

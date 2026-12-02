@@ -1,4 +1,4 @@
-import { useEffect, useState, type SubmitEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { Button } from "../../../components/Button.tsx";
 import { useClients } from "../../../hooks/useClients.ts";
 import { FormClient } from "./FormClient.tsx";
@@ -8,10 +8,14 @@ import { FormTimeSlotPicker } from "./FormTimeSlot/FormTimeSlotPicker.tsx";
 import type { Appointment } from "../types.ts";
 
 interface AppointmentFormProps {
+  appointments: Appointment[];
   handleSchedule: (schedule: Appointment) => void;
 }
 
-export const AppointmentForm = ({ handleSchedule }: AppointmentFormProps) => {
+export const AppointmentForm = ({
+  appointments,
+  handleSchedule,
+}: AppointmentFormProps) => {
   const {
     // data,
     isPending,
@@ -21,6 +25,9 @@ export const AppointmentForm = ({ handleSchedule }: AppointmentFormProps) => {
   const [selectedTime, setSelectedTime] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
   const [clientName, setClientName] = useState("");
+  const bookedTimes = appointments
+    .filter((appointment) => appointment.date === selectedDate)
+    .map((appointment) => appointment.time);
 
   const canSchedule = selectedDate && selectedTime && clientName.trim();
 
@@ -63,7 +70,7 @@ export const AppointmentForm = ({ handleSchedule }: AppointmentFormProps) => {
         selectedDate={selectedDate}
         onSelectDate={(date) => {
           setSelectedDate(date);
-          setSelectedTime(null);
+          setSelectedTime("");
         }}
       />
 
@@ -71,6 +78,7 @@ export const AppointmentForm = ({ handleSchedule }: AppointmentFormProps) => {
         selectedTime={selectedTime}
         hasSelectedDate={hasSelectedDate}
         onSelectTime={setSelectedTime}
+        bookedTimes={bookedTimes}
       />
 
       <FormClient clientName={clientName} onClientNameChanged={setClientName} />

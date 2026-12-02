@@ -3,12 +3,14 @@ import { availableTimes } from "../../constants";
 import { FormTimeSlotGroup } from "./FormTimeSlotGroup";
 
 export interface FormTimeSlotPickerProp {
+  bookedTimes: string[];
   selectedTime: string | null;
   onSelectTime: (time: string) => void;
   hasSelectedDate: boolean;
 }
 
 export const FormTimeSlotPicker = ({
+  bookedTimes,
   selectedTime,
   onSelectTime,
   hasSelectedDate,
@@ -30,6 +32,7 @@ export const FormTimeSlotPicker = ({
             selectedTime={selectedTime}
             onSelectTime={onSelectTime}
             hasSelectedDate={hasSelectedDate}
+            bookedTimes={bookedTimes}
           />
           <FormTimeSlotGroup
             title="Tarde"
@@ -37,6 +40,7 @@ export const FormTimeSlotPicker = ({
             selectedTime={selectedTime}
             onSelectTime={onSelectTime}
             hasSelectedDate={hasSelectedDate}
+            bookedTimes={bookedTimes}
           />
           <FormTimeSlotGroup
             title="Noite"
@@ -44,6 +48,7 @@ export const FormTimeSlotPicker = ({
             selectedTime={selectedTime}
             onSelectTime={onSelectTime}
             hasSelectedDate={hasSelectedDate}
+            bookedTimes={bookedTimes}
           />
         </div>
       </div>

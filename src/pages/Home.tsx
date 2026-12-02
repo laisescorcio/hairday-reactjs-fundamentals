@@ -33,7 +33,10 @@ export const Home = () => {
       </Link>
 
       <div className="flex flex-col lg:flex-row gap-4 lg:gap-[112px]">
-        <AppointmentForm handleSchedule={handleSchedule} />
+        <AppointmentForm
+          appointments={appointments}
+          handleSchedule={handleSchedule}
+        />
         <AppointmentList appointments={appointments} />
       </div>
     </div>
