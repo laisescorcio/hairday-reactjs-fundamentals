@@ -47,6 +47,9 @@ export const AppointmentForm = ({ handleSchedule }: AppointmentFormProps) => {
     };
 
     handleSchedule(appointment);
+    setSelectedTime("");
+    setSelectedDate("");
+    setClientName("");
   };
 
   return (
