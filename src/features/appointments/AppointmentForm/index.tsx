@@ -1,19 +1,24 @@
-import { useState, type SubmitEvent } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import { Button } from "../../../components/Button.tsx";
 import { useClients } from "../../../hooks/useClients.ts";
 import { FormClient } from "./FormClient.tsx";
 import { FormDate } from "./FormDate.tsx";
 import { FormHeader } from "./FormHeader.tsx";
 import { FormTimeSlotPicker } from "./FormTimeSlot/FormTimeSlotPicker.tsx";
+import type { Appointment } from "../types.ts";
 
-export const AppointmentForm = () => {
+interface AppointmentFormProps {
+  handleSchedule: (schedule: Appointment) => void;
+}
+
+export const AppointmentForm = ({ handleSchedule }: AppointmentFormProps) => {
   const {
     // data,
     isPending,
     isError,
     error,
   } = useClients();
-  const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [selectedTime, setSelectedTime] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
   const [clientName, setClientName] = useState("");
 
@@ -31,8 +36,6 @@ export const AppointmentForm = () => {
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const savedAppointments = localStorage.getItem("appointments");
-    const appointments = savedAppointments ? JSON.parse(savedAppointments) : [];
 
     if (!canSchedule) return;
 
@@ -43,9 +46,7 @@ export const AppointmentForm = () => {
       clientName: clientName.trim(),
     };
 
-    appointments.push(appointment);
-
-    localStorage.setItem("appointments", JSON.stringify(appointments));
+    handleSchedule(appointment);
   };
 
   return (

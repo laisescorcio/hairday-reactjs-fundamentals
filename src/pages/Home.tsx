@@ -1,7 +1,8 @@
 import { Link } from "react-router";
 import { AppointmentForm } from "../features/appointments/AppointmentForm";
 import { AppointmentList } from "../features/appointments/AppontmentList";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { Appointment } from "../features/appointments/types";
 
 function loadAppointments() {
   const savedAppointments = localStorage.getItem("appointments");
@@ -9,7 +10,16 @@ function loadAppointments() {
 }
 
 export const Home = () => {
-  const [appointments, setAppointments] = useState(loadAppointments);
+  const [appointments, setAppointments] =
+    useState<Appointment[]>(loadAppointments);
+
+  useEffect(() => {
+    localStorage.setItem("appointments", JSON.stringify(appointments));
+  }, [appointments]);
+
+  const handleSchedule = (appointment: Appointment) => {
+    setAppointments((prev) => [...prev, appointment]);
+  };
 
   return (
     <div className="flex flex-col gap-4 p-3 w-full max-w-[1440px] mx-auto">
@@ -23,7 +33,7 @@ export const Home = () => {
       </Link>
 
       <div className="flex flex-col lg:flex-row gap-4 lg:gap-[112px]">
-        <AppointmentForm />
+        <AppointmentForm handleSchedule={handleSchedule} />
         <AppointmentList appointments={appointments} />
       </div>
     </div>
