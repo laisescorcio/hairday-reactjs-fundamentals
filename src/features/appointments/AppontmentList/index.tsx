@@ -1,12 +1,11 @@
 import { ListHeader } from "./ListHeader";
 import { ScheduledCard } from "./ScheduledCard";
 import { availableTimes } from "../constants";
-import type { Appointment } from "../types";
+import type { Appointment, AppointmentActions } from "../types";
 import { useState } from "react";
 
-export interface AppointmentListProps {
+export interface AppointmentListProps extends AppointmentActions {
   appointments: Appointment[];
-  handleDelete: (id: string) => void;
 }
 
 export const AppointmentList = ({

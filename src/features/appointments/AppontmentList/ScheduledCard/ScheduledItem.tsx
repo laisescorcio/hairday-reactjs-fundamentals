@@ -1,13 +1,9 @@
 import { Text } from "../../../../components/Text";
-import type { Appointment } from "../../types";
+import type { Appointment, AppointmentActions } from "../../types";
 import TrashIcon from "../../../../assets/icons/trash.svg?react";
-import type { AppointmentListProps } from "../../AppontmentList";
 import { IconButton } from "../../../../components/IconButton";
 
-interface ScheduledItemProps extends Pick<
-  AppointmentListProps,
-  "handleDelete"
-> {
+interface ScheduledItemProps extends AppointmentActions {
   periodAppointment: Appointment;
 }
 
@@ -21,11 +17,12 @@ export const ScheduledItem = ({
         <Text variant="title-md" className="text-gray-200 leading-8">
           {periodAppointment.time}
         </Text>
-        <Text className="text-md text-gray-200 leading-8">
+        <Text variant="text-md" className="text-gray-200 leading-8">
           {periodAppointment.clientName}
         </Text>
       </div>
       <IconButton
+        aria-label={`Excluir agendamento de ${periodAppointment.clientName}`}
         icon={TrashIcon}
         type="button"
         iconClassName="w-4 h-4 text-yellow"

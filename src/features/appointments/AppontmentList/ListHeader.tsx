@@ -1,10 +1,7 @@
 import { Text } from "../../../components/Text.tsx";
+import type { DateProps } from "../types.ts";
 import { ListDate } from "./ListDate.tsx";
 
-export interface DateProps {
-  selectedDate: string;
-  setSelectedDate: (date: string) => void;
-}
 export const ListHeader = ({ selectedDate, setSelectedDate }: DateProps) => (
   <div className="flex flex-row items-center justify-between pb-8">
     <div className="flex flex-col">
