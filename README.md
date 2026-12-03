@@ -15,7 +15,7 @@ The project focuses on React fundamentals, reusable components, state management
 
 ## Preview
 
-![Hair Day application preview](./docs/preview.png)
+![Hair Day application preview](./docs/hairday-preview.png)
 
 ## Design Reference
 
