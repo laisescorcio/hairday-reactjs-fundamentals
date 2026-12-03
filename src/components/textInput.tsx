@@ -5,14 +5,17 @@ interface TextInputProps extends React.ComponentProps<"input"> {
   containerClassName?: string;
   iconClassName?: string;
   icon?: React.ComponentProps<typeof Icon>["svg"];
+  rightIcon?: React.ComponentProps<typeof Icon>["svg"];
+  rightIconClassName?: string;
 }
 
 export const InputContainerVariants = cva(
   `
-    w-full min-w-[152px] h-12 p-3 rounded-lg border border-gray-500 outline-0 gap-2
-    flex flex-row items-center
-    hover:border-yellow-dark
-    focus-within:border-yellow-dark
+  w-full min-w-[152px] px-3 py-3.5
+  rounded-lg border border-gray-500 outline-0
+  gap-2 flex flex-row items-center
+  hover:border-yellow-dark
+  focus-within:border-yellow-dark
     `,
 );
 
@@ -22,11 +25,15 @@ export const InputIconVariants = cva(
     `,
 );
 
+export const InputRightIconVariants = cva(`
+  w-4 h-4 shrink-0
+`);
+
 export const TextInputVariants = cva(
   `
-    pl-3
+    flex-1 min-w-0
     text-base text-gray-200 outline-0
-    `,
+  `,
 );
 
 export const TextInput = ({
@@ -34,6 +41,8 @@ export const TextInput = ({
   iconClassName,
   className,
   icon,
+  rightIcon,
+  rightIconClassName,
   ...props
 }: TextInputProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -60,6 +69,14 @@ export const TextInput = ({
         {...props}
         ref={inputRef}
       />
+      {rightIcon && (
+        <Icon
+          svg={rightIcon}
+          className={InputRightIconVariants({
+            className: rightIconClassName,
+          })}
+        />
+      )}
     </div>
   );
 };

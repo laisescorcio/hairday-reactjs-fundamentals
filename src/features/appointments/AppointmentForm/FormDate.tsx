@@ -1,6 +1,7 @@
 import CalendarIcon from "../../../assets/icons/calendar.svg?react";
 import { Text } from "../../../components/Text.tsx";
 import { TextInput } from "../../../components/TextInput.tsx";
+import ChevronDownIcon from "../../../assets/icons/chevron-down.svg?react";
 
 interface FormDateProp {
   selectedDate: string;
@@ -18,6 +19,8 @@ export const FormDate = ({ selectedDate, onSelectDate }: FormDateProp) => (
         icon={CalendarIcon}
         className="[&::-webkit-calendar-picker-indicator]:opacity-0"
         iconClassName="text-yellow"
+        rightIcon={ChevronDownIcon}
+        rightIconClassName="text-gray-300"
         placeholder="Selecione a Data"
         value={selectedDate}
         onChange={(event) => onSelectDate(event.target.value)}
