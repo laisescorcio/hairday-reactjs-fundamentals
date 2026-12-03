@@ -45,7 +45,7 @@ export const Home = () => {
         </div>
         <Link
           to="/design-system"
-          className="px-3 py-2 w-fit text-gray-400 hover:bg-gray-800 cursor-pointer underline"
+          className="px-3 py-2 w-fit text-gray-400 cursor-pointer underline hover:bg-transparent hover:text-gray-300 flex justify-center items-center mt-4 lg:mt-0"
         >
           Ir para o Design System
         </Link>
