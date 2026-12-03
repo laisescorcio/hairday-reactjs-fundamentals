@@ -3,6 +3,7 @@ import { ScheduledCard } from "./ScheduledCard";
 import { availableTimes } from "../constants";
 import type { Appointment, AppointmentActions } from "../types";
 import { useState } from "react";
+import { getCurrentDate } from "../../../utils/date";
 
 export interface AppointmentListProps extends AppointmentActions {
   appointments: Appointment[];
@@ -12,11 +13,7 @@ export const AppointmentList = ({
   appointments,
   handleDelete,
 }: AppointmentListProps) => {
-  const today = new Date();
-  const currentMonth = String(today.getMonth() + 1).padStart(2, "0");
-  const currentDay = String(today.getDate()).padStart(2, "0");
-  const currentDate = `${today.getFullYear()}-${currentMonth}-${currentDay}`;
-  const [selectedDate, setSelectedDate] = useState(currentDate);
+  const [selectedDate, setSelectedDate] = useState(getCurrentDate);
 
   const filteredAppointments = appointments.filter(
     (appointment) => appointment.date === selectedDate,
