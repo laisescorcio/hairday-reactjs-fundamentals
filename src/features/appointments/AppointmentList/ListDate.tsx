@@ -1,7 +1,7 @@
 import CalendarIcon from "../../../assets/icons/calendar.svg?react";
 import { TextInput } from "../../../components/TextInput.tsx";
-import type { DateProps } from "./ListHeader.tsx";
 import ChevronDownIcon from "../../../assets/icons/chevron-down.svg?react";
+import type { DateProps } from "../types.ts";
 
 export const ListDate = ({ selectedDate, setSelectedDate }: DateProps) => (
   <div className="flex flex-col">

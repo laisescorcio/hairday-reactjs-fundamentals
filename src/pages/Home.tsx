@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { AppointmentForm } from "../features/appointments/AppointmentForm";
-import { AppointmentList } from "../features/appointments/AppontmentList";
+import { AppointmentList } from "../features/appointments/AppointmentList";
 import { Logo } from "../components/Logo";
 import { useAppointments } from "../hooks/useAppointments";
 
