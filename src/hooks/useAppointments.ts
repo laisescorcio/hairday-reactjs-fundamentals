@@ -1,9 +1,18 @@
 import { useEffect, useState } from "react";
 import type { Appointment } from "../features/appointments/types";
 
-function loadAppointments() {
-  const savedAppointments = localStorage.getItem("appointments");
-  return savedAppointments ? JSON.parse(savedAppointments) : [];
+function loadAppointments(): Appointment[] {
+  try {
+    const savedAppointments = localStorage.getItem("appointments");
+    const savedAppointmentsParsed =
+      savedAppointments && JSON.parse(savedAppointments);
+    return Array.isArray(savedAppointmentsParsed)
+      ? savedAppointmentsParsed
+      : [];
+  } catch (error) {
+    console.error("Failed to load appointments:", error);
+    return [];
+  }
 }
 
 export function useAppointments() {
@@ -11,7 +20,11 @@ export function useAppointments() {
     useState<Appointment[]>(loadAppointments);
 
   useEffect(() => {
-    localStorage.setItem("appointments", JSON.stringify(appointments));
+    try {
+      localStorage.setItem("appointments", JSON.stringify(appointments));
+    } catch (error) {
+      console.error("Failed to save appointments:", error);
+    }
   }, [appointments]);
 
   const handleSchedule = (appointment: Appointment) => {
