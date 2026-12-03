@@ -28,21 +28,14 @@ export const AppointmentList = ({
         selectedDate={selectedDate}
         setSelectedDate={setSelectedDate}
       />
-      <ScheduledCard
-        period={availableTimes.morning}
-        appointments={filteredAppointments}
-        handleDelete={handleDelete}
-      />
-      <ScheduledCard
-        period={availableTimes.afternoon}
-        appointments={filteredAppointments}
-        handleDelete={handleDelete}
-      />
-      <ScheduledCard
-        period={availableTimes.night}
-        appointments={filteredAppointments}
-        handleDelete={handleDelete}
-      />
+      {Object.entries(availableTimes).map(([key, period]) => (
+        <ScheduledCard
+          key={key}
+          period={period}
+          appointments={filteredAppointments}
+          handleDelete={handleDelete}
+        />
+      ))}
     </div>
   );
 };
