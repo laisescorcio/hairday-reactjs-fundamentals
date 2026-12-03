@@ -24,7 +24,7 @@ export const AppointmentList = ({
   );
 
   return (
-    <div className="flex flex-col gap-3 p-10 lg:px-0 lg:py-20 w-full">
+    <div className="flex flex-col gap-3 p-10 lg:px-0 lg:py-20 w-full max-w-[682px]">
       <ListHeader
         selectedDate={selectedDate}
         setSelectedDate={setSelectedDate}

@@ -54,10 +54,12 @@ export const Button = ({
   selected,
   label,
   className,
+  type = "button",
   ...props
 }: ButtonProps) => {
   return (
     <button
+      type={type}
       className={buttonVariants({ variant, selected, className })}
       {...props}
     >

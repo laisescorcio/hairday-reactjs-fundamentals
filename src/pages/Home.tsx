@@ -39,15 +39,15 @@ export const Home = () => {
 
   return (
     <div className="flex flex-col gap-4 w-full max-w-[1440px] mx-auto relative">
-      <div className="flex flex-row justify-between gap-4 p-3 w-full max-w-[1440px] mx-auto absolute">
+      <div className="flex flex-row justify-between gap-4 p-3 w-full max-w-[1440px] mx-auto absolute right-3 -top-3">
         <div className="bg-gray-600 w-[139px] h-[56px] flex justify-center items-center rounded-br-2xl">
           <Logo />
         </div>
         <Link
           to="/design-system"
-          className="border border-gray-500 rounded-lg px-3 py-2 w-fit text-gray-400 hover:bg-gray-800"
+          className="px-3 py-2 w-fit text-gray-400 hover:bg-gray-800 cursor-pointer underline"
         >
-          Voltar ao Design System
+          Ir para o Design System
         </Link>
       </div>
 

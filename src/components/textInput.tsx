@@ -9,7 +9,7 @@ interface TextInputProps extends React.ComponentProps<"input"> {
 
 export const InputContainerVariants = cva(
   `
-    w-full h-12 p-3 rounded-lg border border-gray-500 outline-0
+    w-full min-w-[152px] h-12 p-3 rounded-lg border border-gray-500 outline-0 gap-2
     flex flex-row items-center
     hover:border-yellow-dark
     focus-within:border-yellow-dark
