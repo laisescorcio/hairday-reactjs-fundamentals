@@ -2,6 +2,7 @@ import CalendarIcon from "../../../assets/icons/calendar.svg?react";
 import { Text } from "../../../components/Text.tsx";
 import { TextInput } from "../../../components/TextInput.tsx";
 import ChevronDownIcon from "../../../assets/icons/chevron-down.svg?react";
+import { getCurrentDate } from "../../../utils/date.ts";
 
 interface FormDateProp {
   selectedDate: string;
@@ -22,6 +23,7 @@ export const FormDate = ({ selectedDate, onSelectDate }: FormDateProp) => (
       <TextInput
         id="appointment-date"
         type="date"
+        min={getCurrentDate()}
         icon={CalendarIcon}
         className="[&::-webkit-calendar-picker-indicator]:opacity-0"
         iconClassName="text-yellow"
