@@ -1,11 +1,11 @@
 import { cva } from "class-variance-authority";
 import { Icon } from "./Icon";
 
-export const IconButtonVariant = cva(
+const IconButtonVariant = cva(
   `cursor-pointer text-yellow hover:text-yellow-dark`,
 );
 
-export const IconButtonIconVariant = cva(`w-4 h-4`);
+const IconButtonIconVariant = cva(`w-4 h-4`);
 
 interface IconButtonProp extends React.ComponentProps<"button"> {
   icon: React.ComponentProps<typeof Icon>["svg"];

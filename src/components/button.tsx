@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
-export const buttonVariants = cva(
+const buttonVariants = cva(
   `flex justify-center items-center cursor-pointer  rounded-lg
   `,
   {

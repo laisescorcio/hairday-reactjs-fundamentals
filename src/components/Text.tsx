@@ -1,7 +1,7 @@
 import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
-export const textVariants = cva(``, {
+const textVariants = cva(``, {
   variants: {
     variant: {
       "title-lg": "text-2xl font-bold mb-1",
