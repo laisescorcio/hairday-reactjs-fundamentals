@@ -1,78 +1,99 @@
-# React + TypeScript + Vite
+# Hair Day
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive web application for managing hair salon appointments, developed as part of the Rocketseat React training program.
 
-Currently, two official plugins are available:
+## About
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Hair Day simplifies appointment management, allowing users to schedule, view, and cancel appointments through an intuitive interface based on a Figma design.
 
-## React Compiler
+The project focuses on React fundamentals, reusable components, state management, accessibility, and separation of concerns.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Design Reference
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+The user interface was developed based on the original Figma design provided by Rocketseat.
 
-## Expanding the ESLint configuration
+Although the official challenge solution contains some visual differences, this implementation prioritizes fidelity to the original Figma design, including typography, spacing, colors, component sizing, and layout.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Additional improvements were made to responsive behavior, accessibility, and usability.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- [Original Figma Design](https://www.figma.com/design/QATzcFVL6rheA0IKdxJ51r/Plataforma-de-agendamento--Community-?node-id=3-809)
+- [Official Challenge Solution](https://hair-day-challenge-solution.vercel.app/)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Features
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Create and cancel appointments.
+- Filter appointments by date.
+- Group appointments into morning, afternoon, and evening periods.
+- Disable unavailable time slots.
+- Prevent duplicate appointments.
+- Prevent appointments on past dates.
+- Automatically reset the form after scheduling.
+- Persist appointments using Local Storage.
+- Display empty states.
+- Responsive layout for mobile and desktop.
+- Dedicated Design System page.
 
+## Technologies
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Class Variance Authority (CVA)
+- React Router
+- SVGR
+- ESLint
+- pnpm
+
+## Technical Highlights
+
+- **Component-based architecture:** reusable UI components and feature-based folder organization.
+- **Design System:** consistent typography, buttons, inputs, icons, and component variants.
+- **Custom hooks:** centralized appointment management through `useAppointments`.
+- **State management:** lifting state up, derived state, and functional state updates.
+- **Separation of concerns:** separation between presentation, business logic, and utility functions.
+- **Type safety:** shared TypeScript interfaces and utility types.
+- **Accessibility:** semantic HTML, associated form labels, and accessible icon buttons.
+- **Error handling:** defensive handling of Local Storage read and write operations.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- pnpm
+
+### Installation
+
+Install the project dependencies:
+
+```bash
+pnpm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Start the development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+pnpm dev
 ```
+
+### Available Scripts
+
+| Command | Description |
+|---|---|
+| `pnpm dev` | Start the development server |
+| `pnpm lint` | Run ESLint |
+| `pnpm build` | Check TypeScript and generate the production build |
+| `pnpm preview` | Preview the production build |
+
+## Quality Checks
+
+- ESLint validation.
+- TypeScript compilation.
+- Production build.
+- Manual functional testing.
+- Responsive layout testing.
+
+## Project Context
+
+This project was developed as a practical challenge from Rocketseat's React training program, with additional features and architectural improvements beyond the original requirements.
