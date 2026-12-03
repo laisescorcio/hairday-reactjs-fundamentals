@@ -8,6 +8,10 @@ Hair Day simplifies appointment management, allowing users to schedule, view, an
 
 The project focuses on React fundamentals, reusable components, state management, accessibility, and separation of concerns.
 
+## Live Demo
+
+[Access Hair Day](https://hairday-reactjs-fundamentals.vercel.app/)
+
 ## Design Reference
 
 The user interface was developed based on the original Figma design provided by Rocketseat.
