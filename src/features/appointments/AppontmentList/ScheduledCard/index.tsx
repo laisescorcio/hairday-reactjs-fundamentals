@@ -22,28 +22,30 @@ export const ScheduledCard = ({
   );
 
   return (
-    <div className="rounded-lg border border-gray-600 ">
+    <div className="rounded-lg border border-gray-600">
       <div className="flex flex-row items-center justify-between py-3 px-5 border-b border-b-gray-600">
         <HeaderScheduleCard name={name} icon={icon} />
         <Text className="text-sm text-gray-400">
           {firstTime}–{lastTime}
         </Text>
       </div>
-      {periodAppointments.length === 0 ? (
-        <Text className="p-5 text-sm text-gray-400">
-          Nenhum agendamento para este período
-        </Text>
-      ) : (
-        periodAppointments.map((periodAppointment) => {
-          return (
-            <ScheduledItem
-              key={periodAppointment.id}
-              periodAppointment={periodAppointment}
-              handleDelete={handleDelete}
-            />
-          );
-        })
-      )}
+      <div className="flex flex-col py-6 px-5 gap-0.5">
+        {periodAppointments.length === 0 ? (
+          <Text className="p-5 text-sm text-gray-400">
+            Nenhum agendamento para este período
+          </Text>
+        ) : (
+          periodAppointments.map((periodAppointment) => {
+            return (
+              <ScheduledItem
+                key={periodAppointment.id}
+                periodAppointment={periodAppointment}
+                handleDelete={handleDelete}
+              />
+            );
+          })
+        )}
+      </div>
     </div>
   );
 };

@@ -16,10 +16,12 @@ export const ScheduledItem = ({
   handleDelete,
 }: ScheduledItemProps) => {
   return (
-    <div className="flex flex-row items-center justify-between py-6 px-5">
+    <div className="flex flex-row items-center justify-between">
       <div className="flex flex-row gap-5">
-        <Text className="title-md text-gray-200">{periodAppointment.time}</Text>
-        <Text className="text-md text-gray-200">
+        <Text variant="title-md" className="text-gray-200 leading-8">
+          {periodAppointment.time}
+        </Text>
+        <Text className="text-md text-gray-200 leading-8">
           {periodAppointment.clientName}
         </Text>
       </div>

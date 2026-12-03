@@ -17,14 +17,15 @@ import { Text } from "../components/Text";
 export const DesignSystem = () => {
   return (
     <div className="flex flex-col gap-4 p-4 w-full max-w-[800px] mx-auto">
-      <h1 className="text-gray-100 text-2xl">HairDay - Design System</h1>
-      <Link
-        to="/"
-        className="border border-gray-500 rounded-lg px-3 py-2 w-fit text-gray-400 hover:bg-gray-800"
-      >
-        Voltar à Home
-      </Link>
-
+      <div className="flex flex-row justify-between">
+        <h1 className="text-gray-100 text-2xl">HairDay - Design System</h1>
+        <Link
+          to="/"
+          className="px-3 py-2 w-fit text-gray-400 hover:bg-gray-800 underline"
+        >
+          Voltar à Home
+        </Link>
+      </div>
       <div className="py-4 flex flex-col gap-4">
         <h2 className="text-gray-100 text-xl py-4">Tipografia</h2>
         <Text as="h1" variant="title-lg" className="text-gray-200">

@@ -51,7 +51,7 @@ export const Home = () => {
         </Link>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-4 lg:gap-[112px]">
+      <div className="flex flex-col lg:flex-row justify-start gap-3 lg:gap-[clamp(12px,calc(100vw-1204px),112px)] p-3 w-full mx-auto">
         <AppointmentForm
           appointments={appointments}
           handleSchedule={handleSchedule}
