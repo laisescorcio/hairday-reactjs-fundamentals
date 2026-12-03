@@ -13,10 +13,16 @@ export const FormClient = ({
 }: FormClientProps) => (
   <div className="flex flex-col">
     <div className="flex flex-col pt-6">
-      <Text as="h2" variant="title-md" className="text-gray-200 leading-6 pb-2">
+      <Text
+        as="label"
+        htmlFor="appointment-client"
+        variant="title-md"
+        className="text-gray-200 leading-6 pb-2"
+      >
         Cliente
       </Text>
       <TextInput
+        id="appointment-client"
         icon={UserIcon}
         iconClassName="text-yellow"
         placeholder="Digite seu nome"

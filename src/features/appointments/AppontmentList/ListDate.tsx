@@ -6,6 +6,7 @@ import ChevronDownIcon from "../../../assets/icons/chevron-down.svg?react";
 export const ListDate = ({ selectedDate, setSelectedDate }: DateProps) => (
   <div className="flex flex-col">
     <TextInput
+      aria-label="Selecionar data da agenda"
       type="date"
       icon={CalendarIcon}
       value={selectedDate}

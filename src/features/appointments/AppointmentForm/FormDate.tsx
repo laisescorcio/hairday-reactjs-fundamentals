@@ -11,10 +11,16 @@ interface FormDateProp {
 export const FormDate = ({ selectedDate, onSelectDate }: FormDateProp) => (
   <div className="flex flex-col">
     <div className="flex flex-col pt-6">
-      <Text as="h2" variant="title-md" className="text-gray-200 leading-6 pb-2">
+      <Text
+        as="label"
+        htmlFor="appointment-date"
+        variant="title-md"
+        className="text-gray-200 leading-6 pb-2"
+      >
         Data
       </Text>
       <TextInput
+        id="appointment-date"
         type="date"
         icon={CalendarIcon}
         className="[&::-webkit-calendar-picker-indicator]:opacity-0"
