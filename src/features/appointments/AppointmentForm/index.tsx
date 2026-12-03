@@ -1,6 +1,5 @@
 import { useState, type SubmitEvent } from "react";
 import { Button } from "../../../components/Button.tsx";
-import { useClients } from "../../../hooks/useClients.ts";
 import { FormClient } from "./FormClient.tsx";
 import { FormDate } from "./FormDate.tsx";
 import { FormHeader } from "./FormHeader.tsx";
@@ -16,12 +15,6 @@ export const AppointmentForm = ({
   appointments,
   handleSchedule,
 }: AppointmentFormProps) => {
-  const {
-    // data,
-    isPending,
-    isError,
-    error,
-  } = useClients();
   const [selectedTime, setSelectedTime] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
   const [clientName, setClientName] = useState("");
@@ -36,14 +29,6 @@ export const AppointmentForm = ({
     !bookedTimes.includes(selectedTime);
 
   const hasSelectedDate = selectedDate !== "";
-
-  if (isPending) {
-    return <p>Carregando...</p>;
-  }
-
-  if (isError) {
-    return <p>Erro {error.message}</p>;
-  }
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
