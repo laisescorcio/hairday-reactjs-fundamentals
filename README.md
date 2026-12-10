@@ -11,6 +11,7 @@ The project focuses on React fundamentals, reusable components, state management
 ## Live Demo
 
 [Access Hair Day](https://hairday-reactjs-fundamentals.vercel.app/)
+
 [Design System](https://hairday-reactjs-fundamentals.vercel.app/design-system)
 
 ## Preview
